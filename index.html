@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Goodbye 2026, hello 2027!</title>
+  <meta name="claude:search" content="A full-screen New Year countdown to midnight on January 1, 2027, in the viewer's own time zone. Neon numerals glow over a night city skyline; at zero, fireworks, golden confetti and a Happy New Year 2027 message take over. Viewers can play music and tap the sky to launch fireworks. Also: New Year's Eve timer, NYE clock.">
+  <meta name="description" content="A live countdown to midnight on January 1, 2027, ending in a night sky full of fireworks.">
+  <meta name="theme-color" content="#070618">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0920'/%3E%3Cpath d='M16 4v8M16 20v8M4 16h8M20 16h8M8 8l5 5M19 19l5 5M24 8l-5 5M13 19l-5 5' stroke='%23ffd277' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="fixed inset-0 overflow-hidden bg-night font-body text-white antialiased">
+
+  <!-- Scenery, back to front -->
+  <div aria-hidden="true">
+    <div class="sky absolute inset-0"></div>
+    <div class="aurora aurora-violet"></div>
+    <div class="aurora aurora-blue"></div>
+    <canvas id="stars" class="layer"></canvas>
+    <canvas id="fireworks" class="layer"></canvas>
+    <canvas id="city" class="layer"></canvas>
+    <canvas id="reflection" class="absolute inset-x-0 bottom-0 w-full"></canvas>
+  </div>
+
+  <main class="stage absolute inset-x-0 top-0 grid place-items-center px-4 text-center sm:px-8">
+
+    <!-- Countdown -->
+    <section id="countdown" class="scene w-full" aria-labelledby="headline">
+      <h1 id="headline" class="headline font-display">
+        <span class="block text-white/85">GOODBYE 2026,</span>
+        <span class="neon block" data-text="HELLO 2027!">HELLO 2027!</span>
+      </h1>
+
+      <div id="clock" class="clock" role="timer" aria-label="Time left until 2027">
+        <div class="unit" data-unit="days"><div class="digits font-display"></div><div class="unit-label">Days</div></div>
+        <div class="unit" data-unit="hours"><div class="digits font-display"></div><div class="unit-label">Hours</div></div>
+        <div class="unit" data-unit="minutes"><div class="digits font-display"></div><div class="unit-label">Minutes</div></div>
+        <div class="unit" data-unit="seconds"><div class="digits font-display"></div><div class="unit-label">Seconds</div></div>
+      </div>
+
+      <p class="now">
+        <span class="now-date"></span>
+        <time class="now-time"></time>
+      </p>
+      <noscript><p class="mt-6 text-lg">Please turn on JavaScript to see the live countdown.</p></noscript>
+    </section>
+
+    <!-- The last ten seconds -->
+    <div id="final" class="scene final-number font-display" aria-hidden="true"></div>
+
+    <!-- Celebration -->
+    <section id="celebration" class="scene w-full" aria-labelledby="greeting">
+      <h2 id="greeting" class="greeting font-display">
+        <span class="neon greeting-line block" data-text="HAPPY NEW YEAR">HAPPY NEW YEAR</span>
+        <span class="neon greeting-year block" data-text="2027!">2027!</span>
+      </h2>
+      <p class="greeting-wish mx-auto max-w-[34ch] text-balance text-lg leading-snug sm:text-2xl md:max-w-[46ch]">
+        May your new year be filled with happiness, success, love, and endless opportunities.
+      </p>
+      <p class="now">
+        <span class="now-date"></span>
+        <time class="now-time"></time>
+      </p>
+    </section>
+  </main>
+
+  <canvas id="confetti" class="layer pointer-events-none" aria-hidden="true"></canvas>
+
+  <p class="tap-hint" aria-hidden="true">Tap the sky to launch a firework</p>
+
+  <button id="music" type="button" class="music-button" aria-pressed="false">
+    <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/>
+      <path class="icon-on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>
+      <path class="icon-off" d="m16 9.5 5 5m0-5-5 5"/>
+    </svg>
+    <span id="music-label">Play music</span>
+  </button>
+
+  <p id="announcer" class="sr-only" role="status"></p>
+
+  <!-- Plain scripts (not modules) so the page also runs by double-clicking index.html -->
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/countdown.js"></script>
+  <script src="js/scenery.js"></script>
+  <script src="js/fireworks.js"></script>
+  <script src="js/confetti.js"></script>
+  <script src="js/music.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

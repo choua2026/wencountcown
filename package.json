@@ -1,0 +1,16 @@
+{
+  "name": "new-year-2027-countdown",
+  "version": "1.0.0",
+  "private": true,
+  "description": "New Year's Eve countdown to 2027 with a fireworks celebration",
+  "scripts": {
+    "build": "tailwindcss -i src/input.css -o css/style.css --minify",
+    "dev": "tailwindcss -i src/input.css -o css/style.css --watch"
+  },
+  "devDependencies": {
+    "@fontsource/josefin-sans": "^6.0.2",
+    "@fontsource/poiret-one": "^6.0.2",
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}
