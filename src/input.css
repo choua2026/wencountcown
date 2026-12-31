@@ -17,9 +17,12 @@
 
 :root {
   color-scheme: dark;
+  --vh: 1vh; /* 1% of the visible height; replaced below where phones' address bars can be excluded */
   /* Height of the water strip; js/scenery.js reads it back from #reflection. */
-  --water: clamp(56px, 13vh, 130px);
+  --water: clamp(56px, calc(13 * var(--vh)), 130px);
 }
+
+@supports (height: 1dvh) { :root { --vh: 1dvh; } }
 
 /* ---------- Scenery ---------- */
 .layer { @apply absolute inset-0 h-full w-full; }
@@ -36,7 +39,7 @@
 @keyframes drift { to { transform: translate3d(18vmax, 8vmax, 0) scale(1.15); } }
 
 /* ---------- Scenes: exactly one is visible, chosen by <html data-mode> ---------- */
-.stage { bottom: calc(var(--water) + 5vh); }
+.stage { grid-template-columns: minmax(0, 1fr); bottom: calc(var(--water) + calc(5 * var(--vh))); }
 .scene { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .7s, visibility .7s; }
 [data-mode="countdown"] #countdown,
 [data-mode="final"] #final,
@@ -68,15 +71,15 @@
 @keyframes glow { from { opacity: .15; } to { opacity: 1; } }
 
 /* ---------- Countdown ---------- */
-.headline { font-size: min(9.6vw, 8.6vh, 5rem); line-height: 1.12; -webkit-text-stroke: .012em; }
+.headline { font-size: min(9.6vw, calc(8.6 * var(--vh))); line-height: 1.12; -webkit-text-stroke: .012em; }
 
 .clock {
-  --size: min(23.5vw, 16vh);
+  --size: min(23.5vw, calc(16 * var(--vh)));
   display: grid;
   grid-template-columns: auto auto;
   justify-content: center;
-  gap: 2.5vh 9vw;
-  margin-top: 3vh;
+  gap: calc(2.5 * var(--vh)) 9vw;
+  margin-top: calc(3 * var(--vh));
 }
 .unit { --tube: #fff; --halo: #fff; }
 .unit[data-unit="days"]    { --tube: #fff0c4; --halo: #ffb02e; }
@@ -93,10 +96,11 @@
   text-shadow: 0 0 .03em var(--halo), 0 0 .1em var(--halo), 0 0 .28em var(--halo), 0 0 .6em var(--halo);
 }
 .digit { width: .84em; }
-.unit-label { margin-top: .1em; font-size: clamp(1rem, 1.7vw, 1.6rem); color: var(--tube); }
+.unit-label { margin-top: .1em; font-size: clamp(1rem, min(2.6vw, calc(3 * var(--vh))), 2.8rem); color: var(--tube); }
 
-@media (min-width: 640px) {
-  .clock { --size: min(10.8vw, 31vh); grid-template-columns: repeat(4, auto); gap: 4.2vw; margin-top: 5vh; }
+/* Wide screens, including phones held sideways, get one row; upright screens keep 2 x 2. */
+@media (orientation: landscape) and (min-width: 480px) {
+  .clock { --size: min(10.8vw, calc(31 * var(--vh))); grid-template-columns: repeat(4, auto); gap: 4.2vw; margin-top: calc(5 * var(--vh)); }
   .unit + .unit { position: relative; }
   .unit + .unit::before {
     content: ":" / "";
@@ -108,11 +112,12 @@
   }
 }
 
-.now { margin-top: 3vmin; font-size: clamp(1rem, 1.5vw, 1.35rem); color: rgb(255 255 255 / .85); white-space: nowrap; }
-.now-time { display: inline-block; min-width: 5em; margin-left: .7em; text-align: left; } /* steady while the digits change */
+.now { margin-top: 3vmin; font-size: clamp(1rem, min(2.4vw, calc(2.4 * var(--vh))), 2.2rem); color: rgb(255 255 255 / .85); }
+.now-date, .now-time { display: inline-block; white-space: nowrap; }
+.now-time { min-width: 5em; margin-left: .7em; text-align: left; } /* steady while the digits change */
 
 .final-number {
-  font-size: min(78vh, 74vw);
+  font-size: min(calc(78 * var(--vh)), 74vw);
   line-height: 1;
   color: #fff6da;
   text-shadow: 0 0 .02em #ffb02e, 0 0 .08em #ff8a2e, 0 0 .22em #f04fc4, 0 0 .5em #6a4dff;
@@ -128,10 +133,10 @@
   z-index: -1;
   background: radial-gradient(closest-side, rgb(7 6 24 / .62), rgb(7 6 24 / .4) 55%, transparent);
 }
-.greeting-line { font-size: min(10.4vw, 15vh, 9rem); line-height: 1.1; -webkit-text-stroke: .014em #ffe3a0; }
-.greeting-year { font-size: min(31vw, 32vh, 20rem); line-height: 1; }
+.greeting-line { font-size: min(10.4vw, calc(15 * var(--vh))); line-height: 1.1; -webkit-text-stroke: .014em #ffe3a0; }
+.greeting-year { font-size: min(31vw, calc(32 * var(--vh))); line-height: 1; }
 .greeting-line, .greeting-year { will-change: transform, opacity; }
-.greeting-wish { margin-top: 2.5vh; text-shadow: 0 1px 10px #070618, 0 0 3px #070618; }
+.greeting-wish { margin-top: calc(2.5 * var(--vh)); font-size: clamp(1.125rem, min(3vw, calc(3 * var(--vh))), 3rem); text-shadow: 0 1px 10px #070618, 0 0 3px #070618; }
 
 [data-mode="celebration"] .greeting-line { animation: arrive 1.3s cubic-bezier(.16, 1, .3, 1) both; }
 [data-mode="celebration"] .greeting-year { animation: arrive 1.6s .25s cubic-bezier(.16, 1, .3, 1) both; }
@@ -168,6 +173,14 @@
   transition: opacity 1s 2.5s;
 }
 [data-mode="celebration"] .tap-hint { opacity: 1; }
+
+/* Very narrow phones and folded foldables */
+@media (max-width: 345px) {
+  .now-time { display: block; margin-left: 0; text-align: center; }
+}
+@media (max-width: 319px) {
+  .tap-hint { display: none; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after { animation: none !important; transition-duration: .01s !important; }

@@ -91,6 +91,8 @@
     for (const layer of [sky, city, fireworks, confetti]) layer.resize();
   });
 
+  // Only the "2027" firework uses this weight, so fetch it now rather than at midnight.
+  document.fonts.load('600 1em "Josefin Sans"');
   showNow();
   new Countdown({ target: config.target, onTick: showSecondsLeft, onDone: celebrate }).start();
   animate();
