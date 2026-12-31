@@ -4,7 +4,7 @@
   "private": true,
   "description": "New Year's Eve countdown to 2027 with a fireworks celebration",
   "scripts": {
-    "build": "tailwindcss -i src/input.css -o css/style.css --minify",
+    "build": "tailwindcss -i src/input.css -o css/style.css --minify && node scripts/dist.mjs",
     "dev": "tailwindcss -i src/input.css -o css/style.css --watch"
   },
   "devDependencies": {

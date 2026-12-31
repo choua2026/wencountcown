@@ -1,0 +1,6 @@
+{
+  // Cloudflare: serves dist/ as a static site. Build with "npm run build", then "npx wrangler deploy".
+  "name": "wencountcown",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" }
+}
